@@ -1,33 +1,32 @@
 <x-guest-layout>
-    <div x-data="{ activeTab: window.location.pathname.includes('register') ? 'register' : 'login' }" class="w-full max-w-md mx-auto">
+    <div x-data="{ activeTab: window.location.pathname.includes('register') ? 'register' : 'login' }"
+        class="w-full max-w-md mx-auto">
 
-        <!-- 🌟 Tab Headers -->
-        <div class="flex justify-center border-b border-gray-200 dark:border-slate-700 bg-gray-50">
-            <button @click="activeTab = 'login'; window.history.pushState({}, '', '/login')"
-                :class="activeTab === 'login'
-                    ?
-                    'border-b-2 border-blue-600 text-blue-600 font-semibold dark:text-yellow-400 dark:border-yellow-400' :
-                    'text-gray-500 hover:text-blue-500 dark:hover:text-yellow-300'"
-                class="flex-1 py-3 text-center text-sm sm:text-base transition-all duration-300">
-                {{ __('Sign In') }}
+        <!-- ✨ Modern Pill‑Shaped Tabs -->
+        <div class="flex gap-1 p-1 rounded-2xl bg-muted/40 backdrop-blur mb-6">
+            <button @click="activeTab = 'login'; window.history.pushState({}, '', '/login')" :class="activeTab === 'login'
+                    ? 'bg-card text-primary shadow-sm font-semibold'
+                    : 'text-muted-foreground hover:text-foreground'"
+                class="flex-1 py-2.5 text-sm sm:text-base font-medium rounded-xl transition-all duration-300">
+                Sign In
             </button>
-
-            <button @click="activeTab = 'register'; window.history.pushState({}, '', '/register')"
-                :class="activeTab === 'register'
-                    ?
-                    'border-b-2 border-blue-600 text-blue-600 font-semibold dark:text-yellow-400 dark:border-yellow-400' :
-                    'text-gray-500 hover:text-blue-500 dark:hover:text-yellow-300'"
-                class="flex-1 py-3 text-center text-sm sm:text-base transition-all duration-300">
-                {{ __('Sign Up') }}
+            <button @click="activeTab = 'register'; window.history.pushState({}, '', '/register')" :class="activeTab === 'register'
+                    ? 'bg-card text-primary shadow-sm font-semibold'
+                    : 'text-muted-foreground hover:text-foreground'"
+                class="flex-1 py-2.5 text-sm sm:text-base font-medium rounded-xl transition-all duration-300">
+                Sign Up
             </button>
         </div>
-        <!-- Sign In Form -->
-        <div x-show="activeTab === 'login'" x-data="{ showPassword: false }" x-transition>
+
+        <!-- 🔐 Sign In Form -->
+        <div x-show="activeTab === 'login'" x-data="{ showPassword: false }" x-transition.opacity.duration.200ms
+            class="bg-card/80 backdrop-blur border border-border rounded-2xl p-6 sm:p-8 shadow-lg">
             @include('auth.auth-tabs.login')
         </div>
 
-        <!-- Sign Up Form -->
-        <div x-show="activeTab === 'register'" x-transition>
+        <!-- 🚀 Sign Up Form -->
+        <div x-show="activeTab === 'register'" x-transition.opacity.duration.200ms
+            class="bg-card/80 backdrop-blur border border-border rounded-2xl p-6 sm:p-8 shadow-lg">
             @include('auth.auth-tabs.register')
         </div>
     </div>

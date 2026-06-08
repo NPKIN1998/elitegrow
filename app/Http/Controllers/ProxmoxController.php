@@ -2,17 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
-
-use Illuminate\View\View;
-use App\Models\ProxmoxPackage;
-use App\Models\UserTransaction;
 use App\Enums\UserTransactionType;
-use App\Services\ShortCodeService;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\StoreProxmoxRequest;
 use App\Models\Proxmox;
+use App\Models\ProxmoxPackage;
+use App\Models\User;
+use App\Models\UserTransaction;
+use App\Services\ShortCodeService;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\View\View;
 
 class ProxmoxController extends Controller
 {
@@ -22,6 +21,7 @@ class ProxmoxController extends Controller
     {
         $this->shortcodeService = $shortcodeService;
     }
+
     /**
      * Display a listing of the resource.
      */
@@ -32,7 +32,6 @@ class ProxmoxController extends Controller
         // dd($packages->toArray());
         return view('user.investmodel.proxmox-plans', compact('packages'));
     }
-
 
     /**
      * Store a newly created resource in storage.
@@ -59,7 +58,6 @@ class ProxmoxController extends Controller
         $needed = $package->promox_package_capital - $userBalance;
         $neededConverted = $needed * $currency['rate'];
         $formattedAmount = number_format($neededConverted, 2);
-
 
         // Redirect with localized message
         if ($userBalance < $package->promox_package_capital) {
@@ -91,11 +89,10 @@ class ProxmoxController extends Controller
             'return' => $package->promox_total_returns,
         ]);
 
-
         UserTransaction::create([
             'shortcode' => $this->shortcodeService->generateShortcode(UserTransactionType::PROXMOX_PLAN),
             'type' => UserTransactionType::PROXMOX_PLAN->value,
-            'amount' =>  $package->promox_package_capital,
+            'amount' => $package->promox_package_capital,
             'user_id' => $user->id,
             'status' => 'completed',
         ]);

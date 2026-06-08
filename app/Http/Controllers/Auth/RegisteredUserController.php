@@ -2,16 +2,17 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Models\User;
-use Illuminate\View\View;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\StoreRegisterUser;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Http\RedirectResponse;
+use App\Models\User;
 use Illuminate\Auth\Events\Registered;
-
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
 {
@@ -23,14 +24,15 @@ class RegisteredUserController extends Controller
         if ($request->has('referredBy')) {
             session(['referredBy' => $request->query('referredBy')]);
         }
-        return view('auth.auth-tabs.main');
+
+        return view('auth.auth-tabs.main', ['countries' => Config::get('countries.rates')]);
         // return view('auth.register');
     }
 
     /**
      * Handle an incoming registration request.
      *
-     * @throws \Illuminate\Validation\ValidationException
+     * @throws ValidationException
      */
     public function store(StoreRegisterUser $request): RedirectResponse
     {
@@ -45,7 +47,7 @@ class RegisteredUserController extends Controller
             // dd($referredBy);
         }
 
-        $userCode = strtoupper(substr($request->username, 0, 3)) . rand(10000, 99999);
+        $userCode = strtoupper(substr($request->username, 0, 3)).rand(10000, 99999);
 
         // Create the user
         $user = User::create([

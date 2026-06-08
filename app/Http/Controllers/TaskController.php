@@ -2,29 +2,24 @@
 
 namespace App\Http\Controllers;
 
-use Carbon\Carbon;
-use App\Models\User;
-use App\Models\Proxmox;
-use Illuminate\Http\Request;
-use App\Models\UserTransaction;
 use App\Enums\UserTransactionType;
+use App\Models\Proxmox;
+use App\Models\User;
+use App\Models\UserTransaction;
 use App\Services\ShortCodeService;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Auth;
 
 class TaskController extends Controller
 {
     public function __construct(private ShortCodeService $shortcodeService) {}
 
-    public function index()
+    public function index(Request $request)
     {
 
-        $user = Auth::user();
+        $user = $request->user();
 
-        // If session expired
-        if (!$user) {
-            return redirect()->route('auth.login')->with('message', 'Your session expired. Please log in again.');
-        }
         $today = Carbon::now()->timezone(config('app.timezone'))->toDateString();
 
         $investments = Proxmox::where('user_id', $user->id)
@@ -43,7 +38,7 @@ class TaskController extends Controller
             'rating' => 'required|integer|min:1|max:5',
         ]);
 
-        $user = Auth::user();
+        $user = $request->user();
 
         // Fetch the investment
         $investment = Proxmox::where('id', $request->investment_id)
@@ -54,7 +49,7 @@ class TaskController extends Controller
             ->first();
 
         if (! $investment) {
-            return redirect()->route('user.task.index')->with([
+            return redirect()->route('task')->with([
                 'toast' => [
                     'type' => 'info',
                     'title' => 'Not Due Yet',
@@ -66,7 +61,7 @@ class TaskController extends Controller
         // Pay the user their task reward
         $this->payMember($user, $investment);
 
-        return redirect()->route('user.task.index')->with([
+        return redirect()->route('task')->with([
             'toast' => [
                 'type' => 'success',
                 'title' => 'Earning Successfull',

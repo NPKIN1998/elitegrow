@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use Database\Factories\InvestFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Proxmox extends Model
 {
-    /** @use HasFactory<\Database\Factories\InvestFactory> */
+    /** @use HasFactory<InvestFactory> */
     use HasFactory;
 
     protected $fillable = [
@@ -21,6 +22,12 @@ class Proxmox extends Model
         'date',
         'end_date',
         'return',
+    ];
+
+    protected $casts = [
+        'next_payment' => 'datetime',
+        'amount' => 'float',
+        'earnings' => 'float',
     ];
 
     public function user(): BelongsTo
